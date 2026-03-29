@@ -3,44 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora EBITDA</title>
+    <title>Calculadora de EBITDA | Vibras Positivas</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
 
-    <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
-        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Calculadora de EBITDA</h2>
+    <div class="max-w-4xl mx-auto p-4 md:py-10">
         
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Utilidad Neta</label>
-                <input type="number" id="utilidad" class="w-full p-2 border border-gray-300 rounded mt-1 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="0.00">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Intereses</label>
-                <input type="number" id="intereses" class="w-full p-2 border border-gray-300 rounded mt-1" placeholder="0.00">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Impuestos</label>
-                <input type="number" id="impuestos" class="w-full p-2 border border-gray-300 rounded mt-1" placeholder="0.00">
-            </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700">Depreciación y Amortización</label>
-                <input type="number" id="depreciacion" class="w-full p-2 border border-gray-300 rounded mt-1" placeholder="0.00">
-            </div>
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-blue-900 mb-2">Calculadora de EBITDA</h1>
+            <p class="text-slate-500 italic">Mide la capacidad operativa de tu negocio</p>
+        </header>
 
-            <button onclick="calcularEbitda()" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition">
-                Calcular
-            </button>
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <section class="glass-card p-6 rounded-2xl shadow-xl border border-slate-200">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                    <span class="bg-blue-600 w-2 h-6 rounded-full"></span>
+                    Ingreso de Datos
+                </h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">Utilidad Neta</label>
+                        <input type="number" id="utilidad" class="w-full p-3 border border-slate-300 rounded-lg mt-1 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="Ej: 5000000">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">Intereses (Gastos Financieros)</label>
+                        <input type="number" id="intereses" class="w-full p-3 border border-slate-300 rounded-lg mt-1 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">Impuestos</label>
+                        <input type="number" id="impuestos" class="w-full p-3 border border-slate-300 rounded-lg mt-1 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="0.00">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 uppercase tracking-wider">Depreciación y Amortización</label>
+                        <input type="number" id="depreciacion" class="w-full p-3 border border-slate-300 rounded-lg mt-1 focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="0.00">
+                    </div>
+
+                    <button onclick="calcularEbitda()" class="w-full bg-blue-700 text-white py-4 rounded-xl font-bold text-lg hover:bg-blue-800 transition shadow-lg active:scale-95">
+                        Calcular EBITDA
+                    </button>
+                </div>
+
+                <div id="resultado-container" class="mt-8 p-6 bg-blue-900 rounded-xl hidden text-center animate-pulse">
+                    <span class="text-blue-200 block text-sm font-medium uppercase tracking-widest mb-1">Resultado Final</span>
+                    <span id="resultado-valor" class="text-4xl font-black text-white"></span>
+                </div>
+            </section>
+
+            <section class="space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100">
+                    <h3 class="text-lg font-bold text-blue-800 mb-3">¿Qué es el EBITDA?</h3>
+                    <p class="text-sm text-slate-600">
+                        Es un indicador financiero que muestra el beneficio de tu empresa **antes de restar** intereses, impuestos y gastos contables que no son efectivo (como la depreciación). Sirve para saber si el "corazón" de tu negocio es rentable por sí solo.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-sm">
+                    <h3 class="text-lg font-bold text-blue-800 mb-3">¿De dónde tomo los datos?</h3>
+                    <ul class="space-y-2 text-slate-600">
+                        <li class="flex gap-2"><strong>📊 Estado de Resultados:</strong> Es tu fuente principal.</li>
+                        <li class="flex gap-2"><strong>🧾 Utilidad Neta:</strong> La cifra final al final del reporte.</li>
+                        <li class="flex gap-2"><strong>🏦 Intereses:</strong> En la sección de "Gastos Financieros".</li>
+                        <li class="flex gap-2"><strong>📉 Depreciación:</strong> Suele estar en los gastos operativos o notas contables.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-blue-50 p-6 rounded-2xl border-l-4 border-blue-600 shadow-sm">
+                    <h3 class="text-lg font-bold text-blue-900 mb-2 font-mono">¿Qué significa el resultado?</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2 text-green-700">
+                            <span>✅</span> <span><strong>Positivo:</strong> El negocio genera flujo de caja operativo y es viable a nivel de ejecución.</span>
+                        </li>
+                        <li class="flex items-start gap-2 text-red-700">
+                            <span>⚠️</span> <span><strong>Negativo:</strong> El negocio está perdiendo dinero en su operación diaria, incluso antes de pagar deudas.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
         </div>
 
-        <div id="resultado-container" class="mt-6 p-4 bg-blue-50 rounded-lg hidden text-center">
-            <span class="text-gray-600 block text-sm">El EBITDA estimado es:</span>
-            <span id="resultado-valor" class="text-3xl font-bold text-blue-700"></span>
-        </div>
-
-        <footer class="mt-8 pt-4 border-t border-gray-100 text-center">
-            <p class="text-xs text-gray-400">© 2026 Vibras Positivas. Todos los derechos reservados.</p>
+        <footer class="mt-12 pt-6 border-t border-slate-200 text-center">
+            <p class="text-sm font-medium text-slate-400">© 2026 <strong>Vibras Positivas</strong>. Todos los derechos reservados.</p>
         </footer>
     </div>
 
@@ -56,8 +104,19 @@
             const container = document.getElementById('resultado-container');
             const valorSpan = document.getElementById('resultado-valor');
 
-            valorSpan.innerText = ebitda.toLocaleString('es-CO', { style: 'currency', currency: 'COP' });
+            valorSpan.innerText = ebitda.toLocaleString('es-CO', { 
+                style: 'currency', 
+                currency: 'COP', 
+                maximumFractionDigits: 0 
+            });
+            
             container.classList.remove('hidden');
+            container.classList.add('flex', 'flex-col', 'justify-center');
+            
+            // Scroll suave al resultado en móviles
+            if(window.innerWidth < 768) {
+                container.scrollIntoView({ behavior: 'smooth' });
+            }
         }
     </script>
 </body>
